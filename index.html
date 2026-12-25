@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030D20">
+  <title>أوريون أكاديمي | اكتشف نجمك — ORION ACADEMY</title>
+  <meta name="description" content="أوريون أكاديمي — رياضات كتيرة واشتراك واحد للأطفال من 4 لـ 12 سنة في العاشر من رمضان. مواعيد الإثنين والأربعاء.">
+  <meta property="og:title" content="ORION ACADEMY | اكتشف نجمك">
+  <meta property="og:image" content="./assets/brand/profile_picture.png">
+  <link rel="icon" type="image/png" href="./assets/brand/orion-app-icon.png">
+  <link rel="apple-touch-icon" href="./assets/brand/orion-app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+  <div id="cursorHalo" class="cursor-halo" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand-link" href="#top" aria-label="Orion Academy Home">
+        <img class="brand-logo-header" src="./assets/brand/orion-horizontal-navy.svg" width="927" height="420" alt="ORION ACADEMY">
+      </a>
+      <div class="header-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language to English">EN</button>
+        <a class="hub-mini hub-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="navHub">سجّل الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- Interactive Hero Opening with Backflipping Official Logo & Sequential DREAM · MOVE · GROW -->
+    <section class="hero">
+      <div class="hero-card glass">
+        <div class="logo-stage">
+          <button id="logoFlipBtn" class="logo-flipper" type="button" aria-label="Tap to animate Orion Academy logo">
+            <img src="./assets/brand/orion-symbol-navy.svg" width="480" height="480" alt="ORION ACADEMY symbol" fetchpriority="high">
+          </button>
+        </div>
+        <span class="tap-logo-hint" data-i18n="tapLogo">اضغط على الشعار للحركة ✦</span>
+
+        <div class="wordmark-anim ltr">ORION ACADEMY</div>
+
+        <div class="tagline-seq ltr" aria-label="DREAM MOVE GROW">
+          <span class="tag-word">DREAM</span>
+          <span class="tag-dot">·</span>
+          <span class="tag-word">MOVE</span>
+          <span class="tag-dot">·</span>
+          <span class="tag-word">GROW</span>
+        </div>
+
+        <h1 data-i18n="heroTitle">اكتشف نجمك</h1>
+        <p class="hero-sub" data-i18n="heroSub">رياضات كتيرة واشتراك واحد</p>
+        <p class="hero-desc" data-i18n="heroDesc">بدل ما تدفعي في رياضة واحدة وتحتاري — في أوريون طفلك بيجرّب ويكتشف ويختار بثقة، ومعاكِ متابعة واضحة.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold hub-link" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span data-i18n="heroCtaHub">سجّل في Orion Hub</span>
+          </a>
+          <a class="btn btn-glass" href="#packages" data-i18n="heroCtaPkgs">الباقات</a>
+        </div>
+      </div>
+
+      <!-- Updated Quick Facts Row -->
+      <div class="facts-row" aria-label="Quick facts">
+        <div class="fact-chip glass"><b class="ltr">4–12</b><span data-i18n="fAge">سنة</span></div>
+        <div class="fact-chip glass"><b class="ltr">1–10</b><span data-i18n="fGroup">طفل / مجموعة</span></div>
+        <div class="fact-chip glass"><b data-i18n="fDurVal">60 د</b><span data-i18n="fDur">للسيشن</span></div>
+        <div class="fact-chip glass"><b data-i18n="fDaysShort">إث / أر</b><span data-i18n="fDays">الأيام</span></div>
+      </div>
+    </section>
+
+    <!-- Interactive Journey -->
+    <section class="block" id="journey">
+      <div class="block-label">
+        <h2 data-i18n="jHead">رحلة طفلك في أوريون</h2>
+        <small data-i18n="tapHint">اضغط للتفاعل</small>
+      </div>
+      <div id="journeyPills" class="journey-pills" role="tablist"></div>
+      <div class="journey-mini glass">
+        <p id="journeyText"></p>
+        <button id="openReportBtn" class="btn btn-glass btn-sm" type="button" data-i18n="btnReport">نموذج التقرير</button>
+      </div>
+    </section>
+
+    <!-- Updated Packages: Standard 450 / Orion Star 650 / Orion Hero 850 -->
+    <section class="block" id="packages">
+      <div class="block-label">
+        <h2 data-i18n="pHead">اختر باقة طفلك</h2>
+        <small data-i18n="pSub">450 / 650 / 850 ج.م</small>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="billingSelect" data-i18n="lblBilling">نظام الدفع</label>
+          <select id="billingSelect">
+            <option value="monthly" data-i18n="optMonthly">شهري</option>
+            <option value="quarterly" data-i18n="optQuarterly">ربع سنوي (-5%)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="kidsSelect" data-i18n="lblKids">عدد الأطفال</label>
+          <select id="kidsSelect">
+            <option value="1" data-i18n="optKid1">طفل واحد</option>
+            <option value="2" data-i18n="optKid2">طفلان (خصم 10%)</option>
+            <option value="3" data-i18n="optKid3">3 أطفال (خصم 10%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="pkgList" class="pkg-list"></div>
+
+      <label class="kit-line">
+        <input id="kitCheck" type="checkbox">
+        <span data-i18n="lblKit">بادج/زي خفيف لمرة واحدة (+150 ج.م / طفل)</span>
+      </label>
+
+      <div class="est-bar">
+        <div>
+          <div id="estTotal" class="est-total">650 ج.م</div>
+          <div id="estSub" class="est-sub"></div>
+        </div>
+        <a id="estWaBtn" class="btn btn-gold btn-sm" href="https://wa.me/201044778620" target="_blank" rel="noopener noreferrer" data-i18n="btnSendWa">ارسل واتساب</a>
+      </div>
+    </section>
+
+    <!-- Interactive Collapsed Drawers -->
+    <section class="block" id="more">
+      <div class="block-label">
+        <h2 data-i18n="moreHead">كل التفاصيل في قوائم سريعة</h2>
+        <small data-i18n="moreSub">اضغط لفتح القائمة</small>
+      </div>
+
+      <div class="drawers">
+        <!-- Drawer 1: 7 Interactive Activities with Animated Previews -->
+        <details class="drawer">
+          <summary>
+            <span class="sum-left">
+              <span class="sum-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 5.3L20.5 8l-4.2 4.1 1 5.9L12 15.2 6.7 18l1-5.9L3.5 8l5.9-.7L12 2Z"/></svg></span>
+              <span data-i18n="dActs">الرياضات والأنشطة</span>
+            </span>
+            <span class="sum-meta"><span class="open-cue" data-i18n="cueOpen">افتح</span><span class="chev">▾</span></span>
+          </summary>
+          <div class="drawer-body">
+            <div class="filter-pills" id="actFilters">
+              <button type="button" class="fpill active" data-filter="all" data-i18n="fAll">الكل (7)</button>
+              <button type="button" class="fpill" data-filter="launch" data-i18n="fLaunch">الأولى (5)</button>
+              <button type="button" class="fpill" data-filter="phase2" data-i18n="fPhase2">الثانية (2)</button>
+            </div>
+            <div id="actGrid" class="act-grid"></div>
+          </div>
+        </details>
+
+        <!-- Drawer 2: 60-min Session -->
+        <details class="drawer">
+          <summary>
+            <span class="sum-left">
+              <span class="sum-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span data-i18n="dSess">السيشن بيمشي إزاي؟</span>
+            </span>
+            <span class="sum-meta"><span class="open-cue ltr">60 min</span><span class="chev">▾</span></span>
+          </summary>
+          <div class="drawer-body">
+            <div id="sessTrack" class="sess-track"></div>
+            <div id="sessTabs" class="sess-tabs"></div>
+            <div id="sessInfo" class="sess-info"></div>
+          </div>
+        </details>
+
+        <!-- Drawer 3: Days & Location -->
+        <details class="drawer">
+          <summary>
+            <span class="sum-left">
+              <span class="sum-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <span data-i18n="dLoc">الأيام والأماكن</span>
+            </span>
+            <span class="sum-meta"><span class="open-cue" data-i18n="dLocMeta">إث / أر</span><span class="chev">▾</span></span>
+          </summary>
+          <div class="drawer-body">
+            <div class="mini-card">
+              <b data-i18n="schedTitle">الأيام المعتمدة</b>
+              <p data-i18n="schedDesc">يوم الإثنين ويوم الأربعاء.</p>
+            </div>
+            <div class="mini-card">
+              <b data-i18n="locTitle">المكان</b>
+              <p data-i18n="locDesc">العاشر من رمضان، مصر.</p>
+            </div>
+          </div>
+        </details>
+
+        <!-- Drawer 4: Schools & Events (B2B) -->
+        <details class="drawer">
+          <summary>
+            <span class="sum-left">
+              <span class="sum-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></span>
+              <span data-i18n="dLines">مدارس وحضانات · فعاليات</span>
+            </span>
+            <span class="sum-meta"><span class="open-cue ltr">B2B</span><span class="chev">▾</span></span>
+          </summary>
+          <div class="drawer-body" id="linesBody"></div>
+        </details>
+
+        <!-- Drawer 5: Safety & Privacy (3 Approved Items) -->
+        <details class="drawer">
+          <summary>
+            <span class="sum-left">
+              <span class="sum-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4Z"/></svg></span>
+              <span data-i18n="dSafe">السلامة والخصوصية</span>
+            </span>
+            <span class="sum-meta"><span class="open-cue">3</span><span class="chev">▾</span></span>
+          </summary>
+          <div class="drawer-body">
+            <div id="safeGrid" class="safe-grid"></div>
+          </div>
+        </details>
+
+        <!-- Drawer 6: Quick FAQ + Parent Question Box -->
+        <details class="drawer">
+          <summary>
+            <span class="sum-left">
+              <span class="sum-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 1.9M12 17h.01"/></svg></span>
+              <span data-i18n="dFaq">أسئلة سريعة</span>
+            </span>
+            <span class="sum-meta"><span class="open-cue" data-i18n="cueAsk">اسألنا</span><span class="chev">▾</span></span>
+          </summary>
+          <div class="drawer-body">
+            <div id="faqBody"></div>
+            <form id="parentAskForm" class="ask-box">
+              <label for="parentQuestion" data-i18n="lblAsk">عندك أي سؤال؟ اكتبه هنا وهيتبعت واتساب فورًا</label>
+              <div class="ask-row">
+                <input id="parentQuestion" type="text" maxlength="280" data-i18n-placeholder="phAsk" placeholder="اكتب سؤالك هنا...">
+                <button class="btn btn-gold btn-sm" type="submit" data-i18n="btnAskSend">إرسال</button>
+              </div>
+            </form>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Compact Coach Strip with Updated Phone 01044778620 -->
+    <section class="block">
+      <div class="coach-mini glass">
+        <img src="./assets/brand/orion-app-icon.png" width="1024" height="1024" alt="ORION ACADEMY" loading="lazy">
+        <div>
+          <b id="coachName">كابتن سارة غنيم</b>
+          <small class="ltr">KIDS SPORTS &amp; WELLNESS COACH</small>
+        </div>
+        <a class="btn btn-glass btn-sm wa-link ltr" href="https://wa.me/201044778620" target="_blank" rel="noopener noreferrer">01044778620</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    © <span id="year">2026</span> ORION ACADEMY · <span class="ltr">DREAM · MOVE · GROW</span> · <span data-i18n="cityShort">العاشر من رمضان، مصر</span>
+  </footer>
+
+  <!-- Sticky Mobile Action Dock -->
+  <div class="mobile-dock" role="region" aria-label="Quick actions">
+    <a class="btn btn-gold hub-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="dockHub">سجّل في Orion Hub</a>
+    <a class="btn btn-glass wa-link" href="https://wa.me/201044778620" target="_blank" rel="noopener noreferrer" data-i18n="dockWa">واتساب</a>
+  </div>
+
+  <!-- Native Modal for Animated Sport Previews & Monthly Report -->
+  <dialog id="orionModal" class="orion-modal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Details</h3>
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
