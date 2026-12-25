@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Orion Academy symbol">
+<rect width="480" height="480" fill="#081F44"/>
+<g transform="translate(40 40)"><ellipse cx="200" cy="228" rx="186" ry="58" transform="rotate(-20 200 228)" fill="none" stroke="#D4AF37" stroke-width="4.5"/>
+<path d="M200,168 L84,64 M200,168 L316,64 M200,268 L110,352 M200,268 L290,352 M200,168 L200,268" fill="none" stroke="#F8F6F1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="96" r="27" fill="#F8F6F1"/>
+<circle cx="200" cy="168" r="11" fill="#4A90E2"/>
+<circle cx="200" cy="218" r="11" fill="#4A90E2"/>
+<circle cx="200" cy="268" r="11" fill="#4A90E2"/>
+<path d="M84,30 Q88.42,59.58 118,64 Q88.42,68.42 84,98 Q79.58,68.42 50,64 Q79.58,59.58 84,30 Z" fill="#D4AF37"/>
+<path d="M316,30 Q320.42,59.58 350,64 Q320.42,68.42 316,98 Q311.58,68.42 282,64 Q311.58,59.58 316,30 Z" fill="#D4AF37"/>
+<path d="M110,318 Q114.42,347.58 144,352 Q114.42,356.42 110,386 Q105.58,356.42 76,352 Q105.58,347.58 110,318 Z" fill="#D4AF37"/>
+<path d="M290,318 Q294.42,347.58 324,352 Q294.42,356.42 290,386 Q285.58,356.42 256,352 Q285.58,347.58 290,318 Z" fill="#D4AF37"/></g>
+</svg>
